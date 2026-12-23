@@ -1,0 +1,588 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSelf(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedSelf(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidNullableString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidNullableMap(data, key, maxKeys) {
+      return !(key in data) || data[key] == null || (data[key] is map && data[key].size() <= maxKeys);
+    }
+
+    function isValidBoundedList(val, maxLen) {
+      return val is list && val.size() <= maxLen;
+    }
+
+    function parentBaseOwned(userId, baseId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/bases/$(baseId))
+        && get(/databases/$(database)/documents/users/$(userId)/bases/$(baseId)).data.ownerId == request.auth.uid;
+    }
+
+    function parentTableOwned(userId, baseId, tableId) {
+      return parentBaseOwned(userId, baseId)
+        && exists(/databases/$(database)/documents/users/$(userId)/bases/$(baseId)/tables/$(tableId))
+        && get(/databases/$(database)/documents/users/$(userId)/bases/$(baseId)/tables/$(tableId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Entity Validation Blueprints (no existing() or diff() inside!) ---
+    function isValidUserProfile(data, userId) {
+      return data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && isValidOptionalString(data, 'photoURL', 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateProfile(data, userId) {
+      return data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.workspaceBrandName is string
+        && data.workspaceBrandName.size() >= 1
+        && data.workspaceBrandName.size() <= 80
+        && data.ownerName is string
+        && data.ownerName.size() >= 1
+        && data.ownerName.size() <= 120
+        && data.theme in ['light', 'dark', 'system']
+        && data.accentColor in ['cobalt', 'emerald', 'indigo', 'slate']
+        && data.defaultDensity in ['compact', 'standard', 'tall']
+        && data.currencySymbol is string
+        && data.currencySymbol.size() >= 1
+        && data.currencySymbol.size() <= 6
+        && data.dateFormat in ['YYYY-MM-DD', 'MMM D, YYYY', 'DD/MM/YYYY']
+        && data.defaultModel in ['gemini-4-hydrogen', 'gemini-3.1-flash-lite', 'gemini-4-carbon', 'gemini-4-neon']
+        && data.thinkingMode in ['high', 'low']
+        && data.assistantPersona in ['operations_architect', 'executive_analyst', 'data_steward', 'custom']
+        && data.customSystemPrompt is string
+        && data.customSystemPrompt.size() <= 2000
+        && data.autoRunAiFields is bool
+        && data.confirmBulkAiWrites is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBase(data, userId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.description is string
+        && data.description.size() <= 600
+        && data.accent in ['slate', 'blue', 'emerald', 'amber', 'rose', 'indigo']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTable(data, userId, baseId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.baseId is string
+        && isValidId(data.baseId)
+        && data.baseId == baseId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.description is string
+        && data.description.size() <= 600
+        && isValidBoundedList(data.fields, 60)
+        && (data.fields.size() == 0 || data.fields[0] is map)
+        && isValidBoundedList(data.views, 40)
+        && (data.views.size() == 0 || data.views[0] is map)
+        && isValidBoundedList(data.templates, 40)
+        && (data.templates.size() == 0 || data.templates[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecord(data, userId, baseId, tableId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.baseId is string
+        && isValidId(data.baseId)
+        && data.baseId == baseId
+        && data.tableId is string
+        && isValidId(data.tableId)
+        && data.tableId == tableId
+        && data.cells is map
+        && data.cells.size() <= 80
+        && isValidOptionalString(data, 'wbsCode', 64)
+        && (!('parentId' in data) || data.parentId == null || (data.parentId is string && data.parentId.size() <= 128))
+        && isValidBoundedList(data.dependsOn, 50)
+        && (data.dependsOn.size() == 0 || data.dependsOn[0] is string)
+        && isValidBoundedList(data.comments, 100)
+        && (data.comments.size() == 0 || data.comments[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectSuite(data, userId, baseId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.baseId is string
+        && isValidId(data.baseId)
+        && data.baseId == baseId
+        && data.charter is map
+        && data.charter.size() <= 20
+        && data.scope is map
+        && data.scope.size() <= 15
+        && isValidBoundedList(data.budgetItems, 100)
+        && (data.budgetItems.size() == 0 || data.budgetItems[0] is map)
+        && data.contingencyPercent is number
+        && data.contingencyPercent >= 0
+        && data.contingencyPercent <= 100
+        && data.quality is map
+        && data.quality.size() <= 15
+        && isValidBoundedList(data.risks, 100)
+        && (data.risks.size() == 0 || data.risks[0] is map)
+        && isValidBoundedList(data.stakeholders, 100)
+        && (data.stakeholders.size() == 0 || data.stakeholders[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutomation(data, userId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.description is string
+        && data.description.size() <= 500
+        && data.enabled is bool
+        && data.baseId is string
+        && isValidId(data.baseId)
+        && data.tableId is string
+        && isValidId(data.tableId)
+        && data.triggerType in ['record_created', 'record_matches', 'field_changed', 'manual']
+        && data.actionType in ['update_record', 'create_record', 'ai_enrich', 'webhook']
+        && isValidOptionalString(data, 'conditionFieldId', 128)
+        && (!('conditionOperator' in data) || data.conditionOperator in ['contains', 'not_contains', 'equals', 'not_equals', 'gt', 'lt', 'is_empty', 'is_not_empty'])
+        && isValidOptionalString(data, 'conditionValue', 500)
+        && isValidOptionalString(data, 'targetFieldId', 128)
+        && isValidOptionalString(data, 'targetValue', 1000)
+        && isValidOptionalString(data, 'targetTableId', 128)
+        && isValidOptionalString(data, 'aiPromptTemplate', 1500)
+        && isValidOptionalString(data, 'webhookUrl', 500)
+        && data.runCount is number
+        && data.runCount >= 0
+        && isValidOptionalString(data, 'lastRunAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPiAnalysis(data, userId) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.status in ['draft', 'pending_approval', 'approved', 'rejected', 'archived']
+        && data.currentVersion is number
+        && data.currentVersion >= 1
+        && data.currentVersion <= 10000
+        && data.projectName is string
+        && data.projectName.size() >= 1
+        && data.projectName.size() <= 160
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 80
+        && data.basicInfo is map
+        && data.basicInfo.size() <= 30
+        && isValidBoundedList(data.requirements, 80)
+        && (data.requirements.size() == 0 || data.requirements[0] is map)
+        && data.financialAssumptions is map
+        && data.financialAssumptions.size() <= 35
+        && data.selectedWorkforceScenario in ['professional', 'mixed', 'budget']
+        && isValidBoundedList(data.workforceRoles, 50)
+        && (data.workforceRoles.size() == 0 || data.workforceRoles[0] is map)
+        && isValidBoundedList(data.scheduleTasks, 80)
+        && (data.scheduleTasks.size() == 0 || data.scheduleTasks[0] is map)
+        && isValidNullableMap(data, 'locationIntel', 20)
+        && isValidBoundedList(data.risks, 60)
+        && (data.risks.size() == 0 || data.risks[0] is map)
+        && data.customScenario is map
+        && data.customScenario.size() <= 20
+        && isValidBoundedList(data.optimizations, 40)
+        && (data.optimizations.size() == 0 || data.optimizations[0] is map)
+        && isValidNullableMap(data, 'charter', 35)
+        && isValidBoundedList(data.versions, 40)
+        && (data.versions.size() == 0 || data.versions[0] is map)
+        && isValidBoundedList(data.auditLog, 120)
+        && (data.auditLog.size() == 0 || data.auditLog[0] is map)
+        && isValidBoundedList(data.marketCitations, 40)
+        && (data.marketCitations.size() == 0 || data.marketCitations[0] is map)
+        && data.marketNotes is string
+        && data.marketNotes.size() <= 4000
+        && isValidNullableString(data, 'transferredBaseId', 128)
+        && isValidNullableString(data, 'transferredAt', 64)
+        && isValidNullableString(data, 'transferError', 500)
+        && isValidNullableString(data, 'lastMarketRefreshAt', 64)
+        && isValidNullableString(data, 'approvedAt', 64)
+        && isValidNullableString(data, 'approvedBy', 128)
+        && isValidNullableString(data, 'aiAnalysisModel', 80)
+        && isValidNullableString(data, 'aiGeneratedAt', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Public non-PII user profile
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSelf(userId);
+      allow list: if false;
+      allow create: if isVerifiedSelf(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedSelf(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']);
+      allow delete: if isVerifiedSelf(userId) && isValidId(userId);
+
+      // 2. Owner-only Private Profile (PII + Preferences + AI Config)
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && isSelf(userId);
+        allow list: if false;
+        allow create: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && docId == 'profile'
+          && isValidUserPrivateProfile(incoming(), userId)
+          && incoming().keys().hasAll([
+            'uid', 'email', 'workspaceBrandName', 'ownerName', 'theme',
+            'accentColor', 'defaultDensity', 'currencySymbol', 'dateFormat',
+            'defaultModel', 'thinkingMode', 'assistantPersona', 'customSystemPrompt',
+            'autoRunAiFields', 'confirmBulkAiWrites', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'uid', 'email', 'workspaceBrandName', 'ownerName', 'theme',
+            'accentColor', 'defaultDensity', 'currencySymbol', 'dateFormat',
+            'defaultModel', 'thinkingMode', 'assistantPersona', 'customSystemPrompt',
+            'autoRunAiFields', 'confirmBulkAiWrites', 'createdAt', 'updatedAt'
+          ])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && docId == 'profile'
+          && isValidUserPrivateProfile(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'email', 'workspaceBrandName', 'ownerName', 'theme', 'accentColor',
+            'defaultDensity', 'currencySymbol', 'dateFormat', 'defaultModel',
+            'thinkingMode', 'assistantPersona', 'customSystemPrompt',
+            'autoRunAiFields', 'confirmBulkAiWrites', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedSelf(userId) && isValidId(userId) && docId == 'profile';
+      }
+
+      // 3. Bases
+      match /bases/{baseId} {
+        allow get: if isValidId(userId) && isValidId(baseId) && isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(baseId)
+          && isValidBase(incoming(), userId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'description', 'accent', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'description', 'accent', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(baseId)
+          && isValidBase(incoming(), userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'accent', 'updatedAt']);
+        allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(baseId) && existing().ownerId == request.auth.uid;
+
+        // 4. Tables (Master Gate: parent base must exist and be owned)
+        match /tables/{tableId} {
+          allow get: if isValidId(userId) && isValidId(baseId) && isValidId(tableId)
+            && isSelf(userId) && existing().ownerId == request.auth.uid;
+          allow list: if isSelf(userId) && existing().ownerId == request.auth.uid;
+          allow create: if isVerifiedSelf(userId)
+            && isValidId(userId)
+            && isValidId(baseId)
+            && isValidId(tableId)
+            && isValidTable(incoming(), userId, baseId)
+            && incoming().keys().hasAll(['ownerId', 'baseId', 'name', 'description', 'fields', 'views', 'templates', 'createdAt', 'updatedAt'])
+            && incoming().keys().hasOnly(['ownerId', 'baseId', 'name', 'description', 'fields', 'views', 'templates', 'createdAt', 'updatedAt'])
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && parentBaseOwned(userId, baseId);
+          allow update: if isVerifiedSelf(userId)
+            && isValidId(userId)
+            && isValidId(baseId)
+            && isValidId(tableId)
+            && isValidTable(incoming(), userId, baseId)
+            && existing().ownerId == request.auth.uid
+            && incoming().ownerId == existing().ownerId
+            && incoming().baseId == existing().baseId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['fields', 'views', 'templates', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['fields', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['views', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['templates', 'updatedAt'])
+            )
+            && parentBaseOwned(userId, baseId);
+          allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(baseId) && isValidId(tableId)
+            && existing().ownerId == request.auth.uid && parentBaseOwned(userId, baseId);
+
+          // 5. Records (Master Gate: parent base + table must exist and be owned)
+          match /records/{recordId} {
+            allow get: if isValidId(userId) && isValidId(baseId) && isValidId(tableId) && isValidId(recordId)
+              && isSelf(userId) && existing().ownerId == request.auth.uid;
+            allow list: if isSelf(userId) && existing().ownerId == request.auth.uid;
+            allow create: if isVerifiedSelf(userId)
+              && isValidId(userId)
+              && isValidId(baseId)
+              && isValidId(tableId)
+              && isValidId(recordId)
+              && isValidRecord(incoming(), userId, baseId, tableId)
+              && incoming().keys().hasAll(['ownerId', 'baseId', 'tableId', 'cells', 'dependsOn', 'comments', 'createdAt', 'updatedAt'])
+              && incoming().keys().hasOnly(['ownerId', 'baseId', 'tableId', 'cells', 'wbsCode', 'parentId', 'dependsOn', 'comments', 'createdAt', 'updatedAt'])
+              && incoming().createdAt == request.time
+              && incoming().updatedAt == request.time
+              && parentTableOwned(userId, baseId, tableId);
+            allow update: if isVerifiedSelf(userId)
+              && isValidId(userId)
+              && isValidId(baseId)
+              && isValidId(tableId)
+              && isValidId(recordId)
+              && isValidRecord(incoming(), userId, baseId, tableId)
+              && existing().ownerId == request.auth.uid
+              && incoming().ownerId == existing().ownerId
+              && incoming().baseId == existing().baseId
+              && incoming().tableId == existing().tableId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['cells', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['wbsCode', 'parentId', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['wbsCode', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['dependsOn', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['comments', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['cells', 'wbsCode', 'parentId', 'dependsOn', 'comments', 'updatedAt'])
+              )
+              && parentTableOwned(userId, baseId, tableId);
+            allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(baseId) && isValidId(tableId) && isValidId(recordId)
+              && existing().ownerId == request.auth.uid && parentTableOwned(userId, baseId, tableId);
+          }
+        }
+
+        // 6. Project Suite (charter, scope, budget, quality, risks, stakeholders)
+        match /pmSuite/{docId} {
+          allow get: if isValidId(userId) && isValidId(baseId) && isValidId(docId) && docId == 'main'
+            && isSelf(userId) && existing().ownerId == request.auth.uid;
+          allow list: if false;
+          allow create: if isVerifiedSelf(userId)
+            && isValidId(userId)
+            && isValidId(baseId)
+            && docId == 'main'
+            && isValidProjectSuite(incoming(), userId, baseId)
+            && incoming().keys().hasAll([
+              'ownerId', 'baseId', 'charter', 'scope', 'budgetItems',
+              'contingencyPercent', 'quality', 'risks', 'stakeholders', 'createdAt', 'updatedAt'
+            ])
+            && incoming().keys().hasOnly([
+              'ownerId', 'baseId', 'charter', 'scope', 'budgetItems',
+              'contingencyPercent', 'quality', 'risks', 'stakeholders', 'createdAt', 'updatedAt'
+            ])
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && parentBaseOwned(userId, baseId);
+          allow update: if isVerifiedSelf(userId)
+            && isValidId(userId)
+            && isValidId(baseId)
+            && docId == 'main'
+            && isValidProjectSuite(incoming(), userId, baseId)
+            && existing().ownerId == request.auth.uid
+            && incoming().ownerId == existing().ownerId
+            && incoming().baseId == existing().baseId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['charter', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['scope', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['budgetItems', 'contingencyPercent', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['quality', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['risks', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['stakeholders', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['charter', 'scope', 'budgetItems', 'contingencyPercent', 'quality', 'risks', 'stakeholders', 'updatedAt'])
+            )
+            && parentBaseOwned(userId, baseId);
+          allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(baseId) && docId == 'main'
+            && existing().ownerId == request.auth.uid && parentBaseOwned(userId, baseId);
+        }
+      }
+
+      // 7. Automations
+      match /automations/{automationId} {
+        allow get: if isValidId(userId) && isValidId(automationId)
+          && isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(automationId)
+          && isValidAutomation(incoming(), userId)
+          && incoming().keys().hasAll([
+            'ownerId', 'name', 'description', 'enabled', 'baseId', 'tableId',
+            'triggerType', 'actionType', 'runCount', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'name', 'description', 'enabled', 'baseId', 'tableId',
+            'triggerType', 'actionType', 'conditionFieldId', 'conditionOperator',
+            'conditionValue', 'targetFieldId', 'targetValue', 'targetTableId',
+            'aiPromptTemplate', 'webhookUrl', 'runCount', 'lastRunAt', 'createdAt', 'updatedAt'
+          ])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentBaseOwned(userId, incoming().baseId);
+        allow update: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(automationId)
+          && isValidAutomation(incoming(), userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().baseId == existing().baseId
+          && incoming().tableId == existing().tableId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['runCount', 'lastRunAt', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'description', 'enabled', 'triggerType', 'actionType',
+              'conditionFieldId', 'conditionOperator', 'conditionValue',
+              'targetFieldId', 'targetValue', 'targetTableId',
+              'aiPromptTemplate', 'webhookUrl', 'runCount', 'lastRunAt', 'updatedAt'
+            ])
+          )
+          && parentBaseOwned(userId, existing().baseId);
+        allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(automationId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // 8. AI Project Intelligence Analyses (independent until approved & transferred)
+      match /piAnalyses/{analysisId} {
+        allow get: if isValidId(userId) && isValidId(analysisId)
+          && isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isSelf(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(analysisId)
+          && isValidPiAnalysis(incoming(), userId)
+          && incoming().keys().hasAll([
+            'ownerId', 'status', 'currentVersion', 'projectName', 'category',
+            'basicInfo', 'requirements', 'financialAssumptions', 'selectedWorkforceScenario',
+            'workforceRoles', 'scheduleTasks', 'risks', 'customScenario', 'optimizations',
+            'versions', 'auditLog', 'marketCitations', 'marketNotes', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'status', 'currentVersion', 'projectName', 'category',
+            'basicInfo', 'requirements', 'financialAssumptions', 'selectedWorkforceScenario',
+            'workforceRoles', 'scheduleTasks', 'locationIntel', 'risks', 'customScenario',
+            'optimizations', 'charter', 'versions', 'auditLog', 'marketCitations',
+            'marketNotes', 'transferredBaseId', 'transferredAt', 'transferError', 'lastMarketRefreshAt',
+            'approvedAt', 'approvedBy', 'aiAnalysisModel', 'aiGeneratedAt', 'createdAt', 'updatedAt'
+          ])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedSelf(userId)
+          && isValidId(userId)
+          && isValidId(analysisId)
+          && isValidPiAnalysis(incoming(), userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'currentVersion', 'projectName', 'category',
+            'basicInfo', 'requirements', 'financialAssumptions', 'selectedWorkforceScenario',
+            'workforceRoles', 'scheduleTasks', 'locationIntel', 'risks', 'customScenario',
+            'optimizations', 'charter', 'versions', 'auditLog', 'marketCitations',
+            'marketNotes', 'transferredBaseId', 'transferredAt', 'transferError', 'lastMarketRefreshAt',
+            'approvedAt', 'approvedBy', 'aiAnalysisModel', 'aiGeneratedAt', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedSelf(userId) && isValidId(userId) && isValidId(analysisId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

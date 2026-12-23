@@ -1,0 +1,604 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public workspace identity for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Owner-only PII and workspace preferences including AI routing settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "workspaceBrandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"]
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["cobalt", "emerald", "indigo", "slate"]
+        },
+        "defaultDensity": {
+          "type": "string",
+          "enum": ["compact", "standard", "tall"]
+        },
+        "currencySymbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6
+        },
+        "dateFormat": {
+          "type": "string",
+          "enum": ["YYYY-MM-DD", "MMM D, YYYY", "DD/MM/YYYY"]
+        },
+        "defaultModel": {
+          "type": "string",
+          "enum": ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-4-carbon", "gemini-4-neon"]
+        },
+        "thinkingMode": {
+          "type": "string",
+          "enum": ["high", "low"]
+        },
+        "assistantPersona": {
+          "type": "string",
+          "enum": ["operations_architect", "executive_analyst", "data_steward", "custom"]
+        },
+        "customSystemPrompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "autoRunAiFields": {
+          "type": "boolean"
+        },
+        "confirmBulkAiWrites": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "workspaceBrandName",
+        "ownerName",
+        "theme",
+        "accentColor",
+        "defaultDensity",
+        "currencySymbol",
+        "dateFormat",
+        "defaultModel",
+        "thinkingMode",
+        "assistantPersona",
+        "customSystemPrompt",
+        "autoRunAiFields",
+        "confirmBulkAiWrites",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceBase": {
+      "title": "WorkspaceBase",
+      "description": "A user-owned BaseGrid project database workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["slate", "blue", "emerald", "amber", "rose", "indigo"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "description", "accent", "createdAt", "updatedAt"]
+    },
+    "WorkspaceTable": {
+      "title": "WorkspaceTable",
+      "description": "Schema, views, and record templates for a table inside a base.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "fields": {
+          "type": "array"
+        },
+        "views": {
+          "type": "array"
+        },
+        "templates": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "baseId", "name", "description", "fields", "views", "templates", "createdAt", "updatedAt"]
+    },
+    "WorkspaceRecord": {
+      "title": "WorkspaceRecord",
+      "description": "A single row inside a BaseGrid table with optional WBS code, dependencies, and comments.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cells": {
+          "type": "object"
+        },
+        "wbsCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "parentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dependsOn": {
+          "type": "array"
+        },
+        "comments": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "baseId", "tableId", "cells", "dependsOn", "comments", "createdAt", "updatedAt"]
+    },
+    "ProjectSuiteDocument": {
+      "title": "ProjectSuiteDocument",
+      "description": "Complete 8-module Project Management Suite document for a base.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "charter": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "object"
+        },
+        "budgetItems": {
+          "type": "array"
+        },
+        "contingencyPercent": {
+          "type": "number"
+        },
+        "quality": {
+          "type": "object"
+        },
+        "risks": {
+          "type": "array"
+        },
+        "stakeholders": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "baseId",
+        "charter",
+        "scope",
+        "budgetItems",
+        "contingencyPercent",
+        "quality",
+        "risks",
+        "stakeholders",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutomationRuleDocument": {
+      "title": "AutomationRuleDocument",
+      "description": "User-owned workspace automation rule.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "baseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["record_created", "record_matches", "field_changed", "manual"]
+        },
+        "actionType": {
+          "type": "string",
+          "enum": ["update_record", "create_record", "ai_enrich", "webhook"]
+        },
+        "conditionFieldId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "conditionOperator": {
+          "type": "string",
+          "enum": ["contains", "not_contains", "equals", "not_equals", "gt", "lt", "is_empty", "is_not_empty"]
+        },
+        "conditionValue": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "targetFieldId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetValue": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "targetTableId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "aiPromptTemplate": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "runCount": {
+          "type": "number"
+        },
+        "lastRunAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "enabled",
+        "baseId",
+        "tableId",
+        "triggerType",
+        "actionType",
+        "runCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PiAnalysisDocument": {
+      "title": "PiAnalysisDocument",
+      "description": "User-owned AI Project Intelligence feasibility analysis, charter, version history, and audit log.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending_approval", "approved", "rejected", "archived"]
+        },
+        "currentVersion": {
+          "type": "number"
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "basicInfo": {
+          "type": "object"
+        },
+        "requirements": {
+          "type": "array"
+        },
+        "financialAssumptions": {
+          "type": "object"
+        },
+        "selectedWorkforceScenario": {
+          "type": "string",
+          "enum": ["professional", "mixed", "budget"]
+        },
+        "workforceRoles": {
+          "type": "array"
+        },
+        "scheduleTasks": {
+          "type": "array"
+        },
+        "locationIntel": {
+          "type": "object"
+        },
+        "risks": {
+          "type": "array"
+        },
+        "customScenario": {
+          "type": "object"
+        },
+        "optimizations": {
+          "type": "array"
+        },
+        "charter": {
+          "type": "object"
+        },
+        "versions": {
+          "type": "array"
+        },
+        "auditLog": {
+          "type": "array"
+        },
+        "marketCitations": {
+          "type": "array"
+        },
+        "marketNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "transferredBaseId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "transferredAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "transferError": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMarketRefreshAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "approvedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "approvedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "aiAnalysisModel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "aiGeneratedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "status",
+        "currentVersion",
+        "projectName",
+        "category",
+        "basicInfo",
+        "requirements",
+        "financialAssumptions",
+        "selectedWorkforceScenario",
+        "workforceRoles",
+        "scheduleTasks",
+        "risks",
+        "customScenario",
+        "optimizations",
+        "versions",
+        "auditLog",
+        "marketCitations",
+        "marketNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII public profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only PII (email) and workspace preferences (profile document)."
+    },
+    "/users/{userId}/bases/{baseId}": {
+      "schema": { "$ref": "#/entities/WorkspaceBase" },
+      "description": "User-owned BaseGrid bases."
+    },
+    "/users/{userId}/bases/{baseId}/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/WorkspaceTable" },
+      "description": "Tables belonging to a user's base (schema, views, templates)."
+    },
+    "/users/{userId}/bases/{baseId}/tables/{tableId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/WorkspaceRecord" },
+      "description": "Individual table records with bounded comments and dependencies."
+    },
+    "/users/{userId}/bases/{baseId}/pmSuite/{docId}": {
+      "schema": { "$ref": "#/entities/ProjectSuiteDocument" },
+      "description": "Project Suite state (charter, scope, budget, quality, risks, stakeholders)."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationRuleDocument" },
+      "description": "User-owned automation rules linked to bases and tables."
+    },
+    "/users/{userId}/piAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/PiAnalysisDocument" },
+      "description": "User-owned AI Project Intelligence feasibility analyses."
+    }
+  }
+}

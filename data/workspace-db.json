@@ -1,0 +1,1836 @@
+{
+  "bases": [
+    {
+      "id": "base_product_launch",
+      "name": "Product Launch OS",
+      "description": "End-to-end release roadmap, engineering milestones, budget tracking, and launch readiness.",
+      "accent": "blue",
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "tables": [
+        {
+          "id": "tbl_initiatives",
+          "name": "Initiatives & Roadmap",
+          "description": "Core product deliverables tracked across design, engineering, and go-to-market teams.",
+          "fields": [
+            {
+              "id": "fld_title",
+              "name": "Initiative",
+              "type": "text",
+              "width": 250,
+              "required": true
+            },
+            {
+              "id": "fld_status",
+              "name": "Status",
+              "type": "singleSelect",
+              "width": 145,
+              "options": [
+                {
+                  "id": "opt_backlog",
+                  "label": "Backlog",
+                  "tone": "slate"
+                },
+                {
+                  "id": "opt_progress",
+                  "label": "In Progress",
+                  "tone": "blue"
+                },
+                {
+                  "id": "opt_review",
+                  "label": "In Review",
+                  "tone": "amber"
+                },
+                {
+                  "id": "opt_blocked",
+                  "label": "Blocked",
+                  "tone": "rose"
+                },
+                {
+                  "id": "opt_shipped",
+                  "label": "Shipped",
+                  "tone": "emerald"
+                }
+              ]
+            },
+            {
+              "id": "fld_owner",
+              "name": "Owner",
+              "type": "singleSelect",
+              "width": 140,
+              "options": [
+                {
+                  "id": "own_elena",
+                  "label": "Elena Rostova",
+                  "tone": "indigo"
+                },
+                {
+                  "id": "own_marcus",
+                  "label": "Marcus Vance",
+                  "tone": "blue"
+                },
+                {
+                  "id": "own_priya",
+                  "label": "Priya Nair",
+                  "tone": "emerald"
+                },
+                {
+                  "id": "own_devon",
+                  "label": "Devon Brooks",
+                  "tone": "amber"
+                }
+              ]
+            },
+            {
+              "id": "fld_tags",
+              "name": "Workstreams",
+              "type": "multiSelect",
+              "width": 185,
+              "options": [
+                {
+                  "id": "tag_core",
+                  "label": "Core Engine",
+                  "tone": "blue"
+                },
+                {
+                  "id": "tag_ux",
+                  "label": "Design System",
+                  "tone": "indigo"
+                },
+                {
+                  "id": "tag_gtm",
+                  "label": "GTM Launch",
+                  "tone": "emerald"
+                },
+                {
+                  "id": "tag_sec",
+                  "label": "Security",
+                  "tone": "rose"
+                }
+              ]
+            },
+            {
+              "id": "fld_budget",
+              "name": "Budget",
+              "type": "currency",
+              "width": 120,
+              "currencySymbol": "$"
+            },
+            {
+              "id": "fld_reserve",
+              "name": "Contingency (15%)",
+              "type": "formula",
+              "width": 145,
+              "formula": "ROUND({Budget} * 0.15, 0)"
+            },
+            {
+              "id": "fld_start_date",
+              "name": "Start Date",
+              "type": "date",
+              "width": 135
+            },
+            {
+              "id": "fld_target_date",
+              "name": "Target Date",
+              "type": "date",
+              "width": 135
+            },
+            {
+              "id": "fld_priority",
+              "name": "Impact",
+              "type": "rating",
+              "width": 120
+            },
+            {
+              "id": "fld_approved",
+              "name": "Sign-off",
+              "type": "checkbox",
+              "width": 95
+            },
+            {
+              "id": "fld_cover",
+              "name": "Asset Preview",
+              "type": "attachment",
+              "width": 150
+            },
+            {
+              "id": "fld_ai_brief",
+              "name": "AI Risk & Next Step",
+              "type": "ai",
+              "width": 260,
+              "aiPrompt": "Given initiative \"{{Initiative}}\" with status \"{{Status}}\", budget ${{Budget}}, and target date {{Target Date}}, write one crisp 12-word action recommendation."
+            }
+          ],
+          "records": [
+            {
+              "id": "rec_101",
+              "createdAt": "2026-11-02T10:15:00.000Z",
+              "updatedAt": "2026-12-12T07:09:54.344Z",
+              "cells": {
+                "fld_title": "Hardware Sensor Enclosure v2",
+                "fld_status": "In Progress",
+                "fld_owner": "Elena Rostova",
+                "fld_tags": [
+                  "Core Engine",
+                  "Design System"
+                ],
+                "fld_budget": 48000,
+                "fld_target_date": "2026-11-28",
+                "fld_priority": 5,
+                "fld_approved": true,
+                "fld_cover": "/src/assets/images/cover_product_launch_1795430760934.jpg",
+                "fld_ai_brief": "Finalize CNC tolerance sign-off with fabrication vendor before November 25.",
+                "fld_start_date": "2026-11-15"
+              },
+              "comments": [
+                {
+                  "id": "cmt_1",
+                  "author": "Elena Rostova",
+                  "text": "Anodized aluminum sample passed thermal cycling tests.",
+                  "createdAt": "2026-11-18T16:10:00.000Z"
+                }
+              ],
+              "dependsOn": [],
+              "wbsCode": "1.2"
+            },
+            {
+              "id": "rec_102",
+              "createdAt": "2026-11-03T11:30:00.000Z",
+              "updatedAt": "2026-11-21T09:40:00.000Z",
+              "cells": {
+                "fld_title": "Q4 Brand Architecture & Press Kit",
+                "fld_status": "In Review",
+                "fld_owner": "Priya Nair",
+                "fld_tags": [
+                  "Design System",
+                  "GTM Launch"
+                ],
+                "fld_budget": 24500,
+                "fld_target_date": "2026-11-25",
+                "fld_priority": 4,
+                "fld_approved": true,
+                "fld_cover": "/src/assets/images/cover_brand_campaign_1795430761731.jpg",
+                "fld_ai_brief": "Complete executive copy approval and schedule media embargo briefing.",
+                "fld_start_date": "2026-11-12"
+              },
+              "wbsCode": "1.3",
+              "dependsOn": [
+                "rec_104"
+              ]
+            },
+            {
+              "id": "rec_103",
+              "createdAt": "2026-11-04T08:00:00.000Z",
+              "updatedAt": "2026-11-19T12:15:00.000Z",
+              "cells": {
+                "fld_title": "SOC2 Type II Audit Evidence Pack",
+                "fld_status": "Blocked",
+                "fld_owner": "Marcus Vance",
+                "fld_tags": [
+                  "Security",
+                  "Core Engine"
+                ],
+                "fld_budget": 32000,
+                "fld_target_date": "2026-12-03",
+                "fld_priority": 5,
+                "fld_approved": false,
+                "fld_cover": "",
+                "fld_ai_brief": "Unblock access log retention export from production KMS cluster.",
+                "fld_start_date": "2026-11-29"
+              },
+              "wbsCode": "2.1",
+              "dependsOn": [
+                "rec_101"
+              ]
+            },
+            {
+              "id": "rec_104",
+              "createdAt": "2026-11-06T15:20:00.000Z",
+              "updatedAt": "2026-11-22T11:05:00.000Z",
+              "cells": {
+                "fld_title": "Self-Serve Billing & Seat Metering",
+                "fld_status": "Shipped",
+                "fld_owner": "Devon Brooks",
+                "fld_tags": [
+                  "Core Engine",
+                  "GTM Launch"
+                ],
+                "fld_budget": 19000,
+                "fld_target_date": "2026-11-14",
+                "fld_priority": 4,
+                "fld_approved": true,
+                "fld_cover": "",
+                "fld_ai_brief": "Monitor webhook invoice reconciliation across first 50 upgraded workspaces.",
+                "fld_start_date": "2026-11-05"
+              },
+              "wbsCode": "1.1"
+            },
+            {
+              "id": "rec_105",
+              "createdAt": "2026-11-09T13:10:00.000Z",
+              "updatedAt": "2026-11-21T18:00:00.000Z",
+              "cells": {
+                "fld_title": "Enterprise SSO & SCIM Provisioning",
+                "fld_status": "In Progress",
+                "fld_owner": "Marcus Vance",
+                "fld_tags": [
+                  "Security",
+                  "Core Engine"
+                ],
+                "fld_budget": 27500,
+                "fld_target_date": "2026-12-08",
+                "fld_priority": 5,
+                "fld_approved": true,
+                "fld_cover": "",
+                "fld_ai_brief": "Run Okta and Azure AD group-sync integration tests in staging.",
+                "fld_start_date": "2026-12-04"
+              },
+              "wbsCode": "2.2",
+              "dependsOn": [
+                "rec_103"
+              ]
+            },
+            {
+              "id": "rec_106",
+              "createdAt": "2026-11-12T09:45:00.000Z",
+              "updatedAt": "2026-11-20T10:30:00.000Z",
+              "cells": {
+                "fld_title": "Interactive Onboarding Template Gallery",
+                "fld_status": "Backlog",
+                "fld_owner": "Priya Nair",
+                "fld_tags": [
+                  "Design System",
+                  "GTM Launch"
+                ],
+                "fld_budget": 14000,
+                "fld_target_date": "2026-12-15",
+                "fld_priority": 3,
+                "fld_approved": false,
+                "fld_cover": "/src/assets/images/cover_brand_campaign_1795430761731.jpg",
+                "fld_ai_brief": "Curate 6 high-converting industry base templates before sprint kickoff.",
+                "fld_start_date": "2026-11-29"
+              },
+              "wbsCode": "2.3",
+              "dependsOn": [
+                "rec_102"
+              ]
+            }
+          ],
+          "views": [
+            {
+              "id": "vw_all_grid",
+              "name": "Master Roadmap Grid",
+              "type": "grid",
+              "tableId": "tbl_initiatives",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [
+                {
+                  "id": "srt_1",
+                  "fieldId": "fld_target_date",
+                  "direction": "asc"
+                }
+              ],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [
+                "fld_cover"
+              ],
+              "rowDensity": "standard"
+            },
+            {
+              "id": "vw_kanban_status",
+              "name": "Execution Kanban",
+              "type": "kanban",
+              "tableId": "tbl_initiatives",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard",
+              "kanbanFieldId": "fld_status"
+            },
+            {
+              "id": "vw_calendar_launch",
+              "name": "Release Calendar",
+              "type": "calendar",
+              "tableId": "tbl_initiatives",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard",
+              "calendarFieldId": "fld_target_date"
+            },
+            {
+              "id": "vw_gallery_showcase",
+              "name": "Deliverables Gallery",
+              "type": "gallery",
+              "tableId": "tbl_initiatives",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard",
+              "coverFieldId": "fld_cover"
+            },
+            {
+              "id": "vw_gantt_roadmap",
+              "name": "Project Gantt Timeline",
+              "type": "gantt",
+              "tableId": "tbl_initiatives",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [
+                {
+                  "id": "srt_gantt",
+                  "fieldId": "fld_target_date",
+                  "direction": "asc"
+                }
+              ],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [
+                "fld_cover"
+              ],
+              "rowDensity": "standard",
+              "ganttStartFieldId": "fld_start_date",
+              "ganttEndFieldId": "fld_target_date",
+              "ganttColorFieldId": "fld_status",
+              "ganttZoom": "day"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "id": "tbl_stakeholders",
+          "name": "Launch Stakeholders",
+          "description": "Cross-functional leads, external partners, and approval sign-off directory.",
+          "fields": [
+            {
+              "id": "fld_s_name",
+              "name": "Full Name",
+              "type": "text",
+              "width": 200,
+              "required": true
+            },
+            {
+              "id": "fld_s_email",
+              "name": "Email",
+              "type": "email",
+              "width": 220
+            },
+            {
+              "id": "fld_s_dept",
+              "name": "Department",
+              "type": "singleSelect",
+              "width": 150,
+              "options": [
+                {
+                  "id": "dept_eng",
+                  "label": "Engineering",
+                  "tone": "blue"
+                },
+                {
+                  "id": "dept_prod",
+                  "label": "Product Design",
+                  "tone": "indigo"
+                },
+                {
+                  "id": "dept_mkt",
+                  "label": "Marketing",
+                  "tone": "emerald"
+                },
+                {
+                  "id": "dept_sec",
+                  "label": "Security",
+                  "tone": "rose"
+                }
+              ]
+            },
+            {
+              "id": "fld_s_ready",
+              "name": "Launch Briefed",
+              "type": "checkbox",
+              "width": 120
+            },
+            {
+              "id": "fld_s_url",
+              "name": "Briefing Doc",
+              "type": "url",
+              "width": 210
+            }
+          ],
+          "records": [
+            {
+              "id": "rec_s1",
+              "createdAt": "2026-11-01T10:00:00.000Z",
+              "updatedAt": "2026-11-18T10:00:00.000Z",
+              "cells": {
+                "fld_s_name": "Elena Rostova",
+                "fld_s_email": "elena@basegrid.io",
+                "fld_s_dept": "Engineering",
+                "fld_s_ready": true,
+                "fld_s_url": "https://docs.basegrid.internal/hardware-v2"
+              }
+            },
+            {
+              "id": "rec_s2",
+              "createdAt": "2026-11-01T10:05:00.000Z",
+              "updatedAt": "2026-11-18T10:05:00.000Z",
+              "cells": {
+                "fld_s_name": "Priya Nair",
+                "fld_s_email": "priya@basegrid.io",
+                "fld_s_dept": "Product Design",
+                "fld_s_ready": true,
+                "fld_s_url": "https://docs.basegrid.internal/brand-kit"
+              }
+            },
+            {
+              "id": "rec_s3",
+              "createdAt": "2026-11-01T10:10:00.000Z",
+              "updatedAt": "2026-11-18T10:10:00.000Z",
+              "cells": {
+                "fld_s_name": "Marcus Vance",
+                "fld_s_email": "marcus@basegrid.io",
+                "fld_s_dept": "Security",
+                "fld_s_ready": false,
+                "fld_s_url": "https://docs.basegrid.internal/soc2-pack"
+              }
+            }
+          ],
+          "views": [
+            {
+              "id": "vw_s_grid",
+              "name": "Stakeholder Directory",
+              "type": "grid",
+              "tableId": "tbl_stakeholders",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [
+                {
+                  "id": "srt_s1",
+                  "fieldId": "fld_s_name",
+                  "direction": "asc"
+                }
+              ],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard"
+            }
+          ],
+          "templates": []
+        }
+      ]
+    },
+    {
+      "id": "base_crm_pipeline",
+      "name": "Customer CRM & Deals",
+      "description": "B2B enterprise sales pipeline, account expansion tracking, and revenue forecasting.",
+      "accent": "emerald",
+      "createdAt": "2026-11-05T11:00:00.000Z",
+      "tables": [
+        {
+          "id": "tbl_deals",
+          "name": "Active Pipeline",
+          "description": "Qualified enterprise opportunities with weighted ARR and AI next-step coaching.",
+          "fields": [
+            {
+              "id": "fld_d_account",
+              "name": "Account",
+              "type": "text",
+              "width": 220,
+              "required": true
+            },
+            {
+              "id": "fld_d_stage",
+              "name": "Stage",
+              "type": "singleSelect",
+              "width": 150,
+              "options": [
+                {
+                  "id": "stg_qual",
+                  "label": "Discovery",
+                  "tone": "slate"
+                },
+                {
+                  "id": "stg_prop",
+                  "label": "Proposal Sent",
+                  "tone": "blue"
+                },
+                {
+                  "id": "stg_neg",
+                  "label": "Negotiation",
+                  "tone": "amber"
+                },
+                {
+                  "id": "stg_won",
+                  "label": "Closed Won",
+                  "tone": "emerald"
+                },
+                {
+                  "id": "stg_lost",
+                  "label": "Closed Lost",
+                  "tone": "rose"
+                }
+              ]
+            },
+            {
+              "id": "fld_d_arr",
+              "name": "Annual Value",
+              "type": "currency",
+              "width": 135,
+              "currencySymbol": "$"
+            },
+            {
+              "id": "fld_d_comm",
+              "name": "Commission (10%)",
+              "type": "formula",
+              "width": 145,
+              "formula": "ROUND({Annual Value} * 0.1, 0)"
+            },
+            {
+              "id": "fld_d_close",
+              "name": "Close Date",
+              "type": "date",
+              "width": 135
+            },
+            {
+              "id": "fld_d_conf",
+              "name": "Confidence",
+              "type": "rating",
+              "width": 120
+            },
+            {
+              "id": "fld_d_email",
+              "name": "Champion Email",
+              "type": "email",
+              "width": 210
+            },
+            {
+              "id": "fld_d_ai",
+              "name": "AI Deal Coach",
+              "type": "ai",
+              "width": 260,
+              "aiPrompt": "For account \"{{Account}}\" in stage \"{{Stage}}\" worth ${{Annual Value}}, suggest one crisp next step to advance closure."
+            }
+          ],
+          "records": [
+            {
+              "id": "rec_d1",
+              "createdAt": "2026-11-10T09:00:00.000Z",
+              "updatedAt": "2026-11-21T15:00:00.000Z",
+              "cells": {
+                "fld_d_account": "Northstar Logistics Group",
+                "fld_d_stage": "Negotiation",
+                "fld_d_arr": 64000,
+                "fld_d_close": "2026-11-29",
+                "fld_d_conf": 4,
+                "fld_d_email": "vp-ops@northstar-group.example",
+                "fld_d_ai": "Send redlined MSA and schedule procurement sign-off call."
+              }
+            },
+            {
+              "id": "rec_d2",
+              "createdAt": "2026-11-11T10:30:00.000Z",
+              "updatedAt": "2026-11-22T09:15:00.000Z",
+              "cells": {
+                "fld_d_account": "Meridian BioLabs",
+                "fld_d_stage": "Proposal Sent",
+                "fld_d_arr": 38500,
+                "fld_d_close": "2026-12-06",
+                "fld_d_conf": 3,
+                "fld_d_email": "director.it@meridianbio.example",
+                "fld_d_ai": "Share SOC2 compliance summary with IT security reviewer."
+              }
+            },
+            {
+              "id": "rec_d3",
+              "createdAt": "2026-11-14T14:20:00.000Z",
+              "updatedAt": "2026-11-22T12:00:00.000Z",
+              "cells": {
+                "fld_d_account": "Kestrel Retail Holdings",
+                "fld_d_stage": "Closed Won",
+                "fld_d_arr": 52000,
+                "fld_d_close": "2026-11-20",
+                "fld_d_conf": 5,
+                "fld_d_email": "ops@kestrelretail.example",
+                "fld_d_ai": "Trigger customer success kickoff and workspace onboarding."
+              }
+            }
+          ],
+          "views": [
+            {
+              "id": "vw_d_grid",
+              "name": "All Active Deals",
+              "type": "grid",
+              "tableId": "tbl_deals",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [
+                {
+                  "id": "srt_d1",
+                  "fieldId": "fld_d_arr",
+                  "direction": "desc"
+                }
+              ],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard"
+            },
+            {
+              "id": "vw_d_kanban",
+              "name": "Deal Stage Board",
+              "type": "kanban",
+              "tableId": "tbl_deals",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard",
+              "kanbanFieldId": "fld_d_stage"
+            },
+            {
+              "id": "vw_d_calendar",
+              "name": "Close Date Calendar",
+              "type": "calendar",
+              "tableId": "tbl_deals",
+              "filters": [],
+              "filterConjunction": "and",
+              "sorts": [],
+              "groupByFieldId": null,
+              "hiddenFieldIds": [],
+              "rowDensity": "standard",
+              "calendarFieldId": "fld_d_close"
+            }
+          ],
+          "templates": []
+        }
+      ]
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_blocked_ai",
+      "name": "Blocked Initiative AI Escalation Brief",
+      "description": "When an initiative enters Blocked status, generate an updated mitigation step in the AI Risk field.",
+      "enabled": true,
+      "baseId": "base_product_launch",
+      "tableId": "tbl_initiatives",
+      "triggerType": "record_matches",
+      "conditionFieldId": "fld_status",
+      "conditionOperator": "equals",
+      "conditionValue": "Blocked",
+      "actionType": "ai_enrich",
+      "targetFieldId": "fld_ai_brief",
+      "aiPromptTemplate": "Initiative \"{{Initiative}}\" is currently Blocked (owner: {{Owner}}, budget: ${{Budget}}). Provide a concrete 12-word unblock plan.",
+      "runCount": 0,
+      "lastRunAt": "2026-12-22T13:00:15.438Z",
+      "lastStatus": "skipped"
+    },
+    {
+      "id": "auto_deal_followup",
+      "name": "High-Value Deal Flag (> $40,000)",
+      "description": "Automatically elevate Confidence rating to 5 when a Closed Won deal exceeds $40,000 ARR.",
+      "enabled": true,
+      "baseId": "base_crm_pipeline",
+      "tableId": "tbl_deals",
+      "triggerType": "record_matches",
+      "conditionFieldId": "fld_d_stage",
+      "conditionOperator": "equals",
+      "conditionValue": "Closed Won",
+      "actionType": "update_record",
+      "targetFieldId": "fld_d_conf",
+      "targetValue": "5",
+      "runCount": 0
+    }
+  ],
+  "automationLogs": [
+    {
+      "automationId": "system_predictive_risk_monitor",
+      "automationName": "Predictive Risk Monitor",
+      "status": "success",
+      "triggerSource": "event",
+      "matchedCount": 1,
+      "summary": "[RED] Product Launch OS: 1 critical-path task(s) are overdue",
+      "durationMs": 0,
+      "id": "alog_mxypolw6_awznx",
+      "timestamp": "2026-12-22T13:00:15.702Z"
+    },
+    {
+      "automationId": "system_predictive_risk_monitor",
+      "automationName": "Predictive Risk Monitor",
+      "status": "success",
+      "triggerSource": "event",
+      "matchedCount": 1,
+      "summary": "[RED] Product Launch OS: CPM schedule forecasts finishing 11 day(s) after Charter target",
+      "durationMs": 0,
+      "id": "alog_mxypoloz_xshkl",
+      "timestamp": "2026-12-22T13:00:15.443Z"
+    },
+    {
+      "automationId": "auto_blocked_ai",
+      "automationName": "Blocked Initiative AI Escalation Brief",
+      "status": "skipped",
+      "triggerSource": "event",
+      "matchedCount": 0,
+      "summary": "No records matched the workflow condition(s).",
+      "durationMs": 2,
+      "id": "alog_mxypolow_eiznw",
+      "timestamp": "2026-12-22T13:00:15.440Z"
+    }
+  ],
+  "preferences": {
+    "workspaceBrandName": "Folio Harbor",
+    "ownerName": "Awais Rao",
+    "ownerEmail": "raoawais79@gmail.com",
+    "avatarUrl": "/src/assets/images/avatar_workspace_owner_1795430761830.jpg",
+    "theme": "light",
+    "accentColor": "cobalt",
+    "defaultDensity": "standard",
+    "currencySymbol": "$",
+    "dateFormat": "YYYY-MM-DD",
+    "defaultModel": "gemini-4-hydrogen",
+    "thinkingMode": "high",
+    "assistantPersona": "operations_architect",
+    "customSystemPrompt": "You are Folio Harbor Operations Strategist. Give concise, structured, data-grounded operational guidance referencing actual table columns and records.",
+    "autoRunAiFields": false,
+    "confirmBulkAiWrites": true
+  },
+  "aiLogs": [
+    {
+      "kind": "enrich",
+      "model": "gemini-helium",
+      "thinkingLevel": "HIGH",
+      "promptPreview": "PI search market intel: Austin, Texas, US",
+      "responsePreview": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ",
+      "latencyMs": 32512,
+      "status": "error",
+      "errorMessage": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ",
+      "id": "ailog_my05md3r_5yakf",
+      "timestamp": "2026-12-23T13:14:11.031Z"
+    },
+    {
+      "kind": "enrich",
+      "model": "gemini-helium",
+      "thinkingLevel": "HIGH",
+      "promptPreview": "PI search market intel: Austin, Texas, US",
+      "responsePreview": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ",
+      "latencyMs": 32435,
+      "status": "error",
+      "errorMessage": "429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ",
+      "id": "ailog_my03fruh_9ms1t",
+      "timestamp": "2026-12-23T12:13:04.313Z"
+    },
+    {
+      "kind": "schema",
+      "model": "gemini-helium",
+      "thinkingLevel": "MEDIUM",
+      "promptPreview": "PI full draft: Austin 50kW Commercial Rooftop Solar (Renewable Energy)",
+      "responsePreview": "13 reqs, 6 roles, 10 tasks, 8 risks",
+      "latencyMs": 80943,
+      "status": "success",
+      "id": "ailog_my03f2sa_p1bnf",
+      "timestamp": "2026-12-23T12:12:31.834Z"
+    },
+    {
+      "kind": "automation",
+      "model": "gemini-helium",
+      "thinkingLevel": "LOW",
+      "promptPreview": "PI dynamic requirements: Austin 50kW Commercial Rooftop Solar",
+      "responsePreview": "Added 5 fields, 5 questions",
+      "latencyMs": 23777,
+      "status": "success",
+      "id": "ailog_my03dcaq_9qr01",
+      "timestamp": "2026-12-23T12:11:10.850Z"
+    },
+    {
+      "kind": "enrich",
+      "model": "gemini-4-hydrogen",
+      "thinkingLevel": "LOW",
+      "promptPreview": "AI Export Extract: Return Title and Budget only",
+      "responsePreview": "",
+      "latencyMs": 1462,
+      "status": "error",
+      "errorMessage": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+      "id": "ailog_mxylkl1n_zi7jo",
+      "timestamp": "2026-12-22T11:05:09.515Z"
+    }
+  ],
+  "chatThreads": {},
+  "pmSuites": {
+    "base_product_launch": {
+      "charter": {
+        "projectTitle": "Product Launch OS — Q4 Flagship Release",
+        "sponsor": "Elena Rostova (VP Engineering)",
+        "projectManager": "Awais Rao",
+        "startDate": "2026-11-05",
+        "targetEndDate": "2026-12-15",
+        "approvalStatus": "Approved",
+        "businessCase": "Deliver an enterprise-ready hardware and SaaS release with SOC2 Type II compliance, self-serve billing, and SCIM enterprise provisioning to unlock mid-market and enterprise expansion.",
+        "objectives": [
+          "Ship Hardware Sensor Enclosure v2 with verified thermal cycling tolerance by Nov 28.",
+          "Achieve SOC2 Type II audit readiness and Enterprise SSO/SCIM provisioning by Dec 12.",
+          "Launch self-serve seat metering and onboarding template gallery to drive 35% faster activation."
+        ],
+        "highLevelDeliverables": [
+          "1.1 Self-Serve Billing & Seat Metering Engine",
+          "1.2 Hardware Sensor Enclosure v2 Fabrication Release",
+          "1.3 Q4 Brand Architecture & Embargo Press Kit",
+          "2.1 SOC2 Type II Audit Evidence Pack",
+          "2.2 Enterprise SSO & SCIM Directory Provisioning",
+          "2.3 Interactive Onboarding Template Gallery"
+        ],
+        "successCriteria": [
+          "Zero critical security or compliance blockers at launch gate.",
+          "Total launch expenditure remains within ±5% of approved $165,000 baseline + 15% reserve.",
+          "100% pass rate on final QA readiness checklist across engineering, security, and GTM."
+        ],
+        "constraintsAssumptions": "Fabrication vendor lead time is fixed at 10 business days after CNC tolerance sign-off. Okta/Azure AD staging environments remain available through Dec 15.",
+        "updatedAt": "2026-12-18T11:57:29.937Z"
+      },
+      "scope": {
+        "scopeStatement": "Includes full engineering, security certification, self-serve monetization, and Q4 launch collateral for the v2 platform release across web and hardware telemetry units.",
+        "inScopeSummary": [
+          "CNC hardware enclosure v2 revision and thermal testing",
+          "Stripe-backed self-serve seat metering and webhook reconciliation",
+          "SOC2 Type II evidence automation and SAML/SCIM provisioning",
+          "Press kit, brand architecture, and 6 starter onboarding templates"
+        ],
+        "outOfScopeSummary": [
+          "Legacy v1 firmware deprecation migration (deferred to Q1)",
+          "On-premise air-gapped deployment appliance",
+          "Localized European and APAC regional billing currencies"
+        ],
+        "deliverables": [
+          {
+            "id": "scp_1",
+            "wbsCode": "1.1",
+            "name": "Self-Serve Billing & Seat Metering",
+            "status": "In Scope",
+            "acceptanceCriteria": "Automated seat prorations and webhook invoice sync verified across 50 test workspaces.",
+            "owner": "Devon Brooks",
+            "verified": true
+          },
+          {
+            "id": "scp_2",
+            "wbsCode": "1.2",
+            "name": "Hardware Sensor Enclosure v2",
+            "status": "In Scope",
+            "acceptanceCriteria": "Anodized aluminum enclosure passes 72-hour thermal cycling with <= 0.1mm tolerance.",
+            "owner": "Elena Rostova",
+            "verified": true
+          },
+          {
+            "id": "scp_3",
+            "wbsCode": "1.3",
+            "name": "Q4 Brand Architecture & Press Kit",
+            "status": "In Scope",
+            "acceptanceCriteria": "Executive copy approved and media embargo briefing scheduled.",
+            "owner": "Priya Nair",
+            "verified": true
+          },
+          {
+            "id": "scp_4",
+            "wbsCode": "2.1",
+            "name": "SOC2 Type II Audit Evidence Pack",
+            "status": "In Scope",
+            "acceptanceCriteria": "All production KMS access retention logs exported and signed off by external auditor.",
+            "owner": "Marcus Vance",
+            "verified": false
+          },
+          {
+            "id": "scp_5",
+            "wbsCode": "2.2",
+            "name": "Enterprise SSO & SCIM Provisioning",
+            "status": "In Scope",
+            "acceptanceCriteria": "Okta & Azure AD group-sync integration tests pass with zero deprovision lag.",
+            "owner": "Marcus Vance",
+            "verified": false
+          },
+          {
+            "id": "scp_6",
+            "wbsCode": "3.0",
+            "name": "On-Premise Air-Gapped Appliance",
+            "status": "Out of Scope",
+            "acceptanceCriteria": "Explicitly deferred to Q1 roadmap phase.",
+            "owner": "Elena Rostova",
+            "verified": true
+          }
+        ]
+      },
+      "budgetItems": [
+        {
+          "id": "bdg_1",
+          "wbsCode": "1.1",
+          "category": "Engineering",
+          "description": "Self-Serve Billing & Seat Metering",
+          "plannedAmount": 19000,
+          "actualAmount": 18400,
+          "owner": "Devon Brooks"
+        },
+        {
+          "id": "bdg_2",
+          "wbsCode": "1.2",
+          "category": "Engineering",
+          "description": "Hardware Sensor Enclosure v2 Tooling",
+          "plannedAmount": 48000,
+          "actualAmount": 49200,
+          "owner": "Elena Rostova"
+        },
+        {
+          "id": "bdg_3",
+          "wbsCode": "1.3",
+          "category": "Marketing",
+          "description": "Q4 Brand Architecture & Press Kit",
+          "plannedAmount": 24500,
+          "actualAmount": 22800,
+          "owner": "Priya Nair"
+        },
+        {
+          "id": "bdg_4",
+          "wbsCode": "2.1",
+          "category": "Security",
+          "description": "SOC2 Type II Audit & KMS Logging",
+          "plannedAmount": 32000,
+          "actualAmount": 28500,
+          "owner": "Marcus Vance"
+        },
+        {
+          "id": "bdg_5",
+          "wbsCode": "2.2",
+          "category": "Security",
+          "description": "Enterprise SSO & SCIM Engineering",
+          "plannedAmount": 27500,
+          "actualAmount": 21000,
+          "owner": "Marcus Vance"
+        },
+        {
+          "id": "bdg_6",
+          "wbsCode": "2.3",
+          "category": "Design",
+          "description": "Interactive Onboarding Template Gallery",
+          "plannedAmount": 14000,
+          "actualAmount": 6500,
+          "owner": "Priya Nair"
+        }
+      ],
+      "contingencyPercent": 15,
+      "quality": {
+        "controlMetricName": "Build & QA Test Pass Rate",
+        "controlUnit": "%",
+        "defects": [
+          {
+            "id": "def_1",
+            "category": "SSO Group Sync Latency",
+            "count": 28,
+            "severity": "Major",
+            "rootCause": "SCIM batch pagination timeout under >500 group members"
+          },
+          {
+            "id": "def_2",
+            "category": "CNC Enclosure Tolerance",
+            "count": 19,
+            "severity": "Critical",
+            "rootCause": "Thermal expansion delta on upper gasket seating ridge"
+          },
+          {
+            "id": "def_3",
+            "category": "Webhook Invoice Rounding",
+            "count": 11,
+            "severity": "Minor",
+            "rootCause": "Prorated mid-cycle seat downgrade cent rounding"
+          },
+          {
+            "id": "def_4",
+            "category": "KMS Log Export Format",
+            "count": 7,
+            "severity": "Major",
+            "rootCause": "Missing ISO-8601 timezone offset in audit archive JSON"
+          },
+          {
+            "id": "def_5",
+            "category": "Responsive Safari Layout",
+            "count": 4,
+            "severity": "Minor",
+            "rootCause": "Backdrop blur clipping on nested table scroll container"
+          }
+        ],
+        "controlPoints": [
+          {
+            "id": "cp_1",
+            "sampleLabel": "Sprint 1",
+            "value": 94.2,
+            "unit": "%"
+          },
+          {
+            "id": "cp_2",
+            "sampleLabel": "Sprint 2",
+            "value": 95.8,
+            "unit": "%"
+          },
+          {
+            "id": "cp_3",
+            "sampleLabel": "Sprint 3",
+            "value": 93.4,
+            "unit": "%"
+          },
+          {
+            "id": "cp_4",
+            "sampleLabel": "Sprint 4",
+            "value": 96.5,
+            "unit": "%"
+          },
+          {
+            "id": "cp_5",
+            "sampleLabel": "Sprint 5",
+            "value": 97.1,
+            "unit": "%"
+          },
+          {
+            "id": "cp_6",
+            "sampleLabel": "Sprint 6",
+            "value": 96.9,
+            "unit": "%"
+          },
+          {
+            "id": "cp_7",
+            "sampleLabel": "RC-1",
+            "value": 98.4,
+            "unit": "%"
+          },
+          {
+            "id": "cp_8",
+            "sampleLabel": "RC-2",
+            "value": 98.8,
+            "unit": "%"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "qc_1",
+            "criterion": "Thermal cycling pass (72h @ -10C to +55C)",
+            "category": "Hardware QA",
+            "targetMetric": "0 structural fractures",
+            "actualResult": "0 fractures observed",
+            "status": "Pass"
+          },
+          {
+            "id": "qc_2",
+            "criterion": "Billing webhook idempotency under burst load",
+            "category": "Backend Reliability",
+            "targetMetric": "99.95% success",
+            "actualResult": "99.98% verified",
+            "status": "Pass"
+          },
+          {
+            "id": "qc_3",
+            "criterion": "Production KMS audit log retention export",
+            "category": "Security Compliance",
+            "targetMetric": "100% 365-day log coverage",
+            "actualResult": "Pending IAM policy fix",
+            "status": "Fail"
+          },
+          {
+            "id": "qc_4",
+            "criterion": "Okta & Azure AD SCIM deprovisioning SLA",
+            "category": "Identity QA",
+            "targetMetric": "< 60s propagation",
+            "actualResult": "42s avg in staging",
+            "status": "Pending"
+          }
+        ]
+      },
+      "risks": [
+        {
+          "id": "rsk_1",
+          "code": "RSK-01",
+          "title": "KMS audit log retention export delay blocks SOC2 sign-off",
+          "category": "Compliance",
+          "probability": 4,
+          "impact": 5,
+          "mitigationPlan": "Provision dedicated read-only audit exporter role and run automated daily archive validation.",
+          "contingencyTrigger": "If unresolved by Nov 27, engage external compliance engineer for manual snapshot.",
+          "owner": "Marcus Vance",
+          "status": "Mitigating"
+        },
+        {
+          "id": "rsk_2",
+          "code": "RSK-02",
+          "title": "CNC aluminum vendor capacity crunch pushes enclosure delivery",
+          "category": "Vendor",
+          "probability": 3,
+          "impact": 5,
+          "mitigationPlan": "Pre-book fabrication slot and qualify secondary CNC partner in parallel.",
+          "contingencyTrigger": "Tolerance sign-off slips past Nov 25.",
+          "owner": "Elena Rostova",
+          "status": "Open"
+        },
+        {
+          "id": "rsk_3",
+          "code": "RSK-03",
+          "title": "SCIM directory sync latency on large (>1,000 user) Okta tenants",
+          "category": "Technical",
+          "probability": 3,
+          "impact": 4,
+          "mitigationPlan": "Switch group-sync worker to incremental delta cursor batching.",
+          "contingencyTrigger": "Staging load test exceeds 60s sync threshold.",
+          "owner": "Marcus Vance",
+          "status": "Mitigating"
+        },
+        {
+          "id": "rsk_4",
+          "code": "RSK-04",
+          "title": "Hardware tooling rush fees exceed allocated budget by >10%",
+          "category": "Budget",
+          "probability": 2,
+          "impact": 3,
+          "mitigationPlan": "Lock fixed-price PO and allocate 15% contingency reserve.",
+          "contingencyTrigger": "Vendor quote variance > $4,500.",
+          "owner": "Devon Brooks",
+          "status": "Accepted"
+        },
+        {
+          "id": "rsk_5",
+          "code": "RSK-05",
+          "title": "Press embargo asset revisions delay GTM launch campaign",
+          "category": "Schedule",
+          "probability": 2,
+          "impact": 2,
+          "mitigationPlan": "Freeze visual mockups 5 days prior to press briefing.",
+          "contingencyTrigger": "Executive sign-off pending after Nov 24.",
+          "owner": "Priya Nair",
+          "status": "Closed"
+        }
+      ],
+      "stakeholders": [
+        {
+          "id": "stk_1",
+          "name": "Elena Rostova",
+          "role": "VP Engineering & Project Sponsor",
+          "email": "elena@basegrid.io",
+          "power": 5,
+          "interest": 5,
+          "currentEngagement": "Leading",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Weekly executive steering sync + blocker escalation alerts"
+        },
+        {
+          "id": "stk_2",
+          "name": "Marcus Vance",
+          "role": "Head of Security & Compliance",
+          "email": "marcus@basegrid.io",
+          "power": 4,
+          "interest": 5,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Bi-weekly SOC2 readiness standup + automated audit dashboard"
+        },
+        {
+          "id": "stk_3",
+          "name": "Priya Nair",
+          "role": "Product Design & Brand Lead",
+          "email": "priya@basegrid.io",
+          "power": 3,
+          "interest": 5,
+          "currentEngagement": "Leading",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Twice-weekly GTM & design review sessions"
+        },
+        {
+          "id": "stk_4",
+          "name": "Devon Brooks",
+          "role": "Billing & Revenue Systems Lead",
+          "email": "devon@basegrid.io",
+          "power": 3,
+          "interest": 4,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Supportive",
+          "communicationPlan": "Sprint demo check-in + release notes update"
+        },
+        {
+          "id": "stk_5",
+          "name": "External SOC2 Auditor",
+          "role": "Compliance Assessor",
+          "email": "audit-team@compliance-partner.example",
+          "power": 5,
+          "interest": 2,
+          "currentEngagement": "Neutral",
+          "desiredEngagement": "Supportive",
+          "communicationPlan": "Formal evidence milestone packets at Phase 2 gate"
+        },
+        {
+          "id": "stk_6",
+          "name": "Customer Advisory Board",
+          "role": "Design Partner Group",
+          "email": "cab@basegrid.io",
+          "power": 2,
+          "interest": 3,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Supportive",
+          "communicationPlan": "Monthly release preview newsletter"
+        }
+      ]
+    },
+    "base_crm_pipeline": {
+      "charter": {
+        "projectTitle": "Customer CRM & Deals — Project Charter",
+        "sponsor": "Awais Rao",
+        "projectManager": "Awais Rao",
+        "startDate": "2026-12-18",
+        "targetEndDate": "2027-01-17",
+        "approvalStatus": "Draft",
+        "businessCase": "Structured execution charter for Customer CRM & Deals, aligning schedule, budget, quality, and stakeholder governance.",
+        "objectives": [
+          "Establish clear WBS milestones and critical path targets for Customer CRM & Deals.",
+          "Maintain budget variance within approved contingency thresholds."
+        ],
+        "highLevelDeliverables": [
+          "1.1 Scope & Charter Sign-off",
+          "1.2 Core Execution Deliverables",
+          "1.3 Quality Assurance & Launch Readiness"
+        ],
+        "successCriteria": [
+          "All critical path milestones delivered on schedule.",
+          "Zero high-severity unresolved risks at closure."
+        ],
+        "constraintsAssumptions": "Schedule assumes single-team capacity and weekly stakeholder reviews.",
+        "updatedAt": "2026-12-18T11:57:29.697Z"
+      },
+      "scope": {
+        "scopeStatement": "End-to-end scope baseline for Customer CRM & Deals.",
+        "inScopeSummary": [
+          "Core milestone execution",
+          "Quality & risk governance"
+        ],
+        "outOfScopeSummary": [
+          "Unapproved post-launch scope changes without change request"
+        ],
+        "deliverables": [
+          {
+            "id": "scp_base_crm_pipeline_1",
+            "wbsCode": "1.1",
+            "name": "Core Deliverable Package",
+            "status": "In Scope",
+            "acceptanceCriteria": "Meets documented stakeholder acceptance criteria.",
+            "owner": "Awais Rao",
+            "verified": false
+          }
+        ]
+      },
+      "budgetItems": [
+        {
+          "id": "bdg_base_crm_pipeline_1",
+          "wbsCode": "1.1",
+          "category": "Operations",
+          "description": "Customer CRM & Deals Baseline Execution",
+          "plannedAmount": 25000,
+          "actualAmount": 12000,
+          "owner": "Awais Rao"
+        }
+      ],
+      "contingencyPercent": 10,
+      "quality": {
+        "controlMetricName": "Deliverable Acceptance Rate",
+        "controlUnit": "%",
+        "defects": [
+          {
+            "id": "def_base_crm_pipeline_1",
+            "category": "Requirement Ambiguity",
+            "count": 6,
+            "severity": "Minor",
+            "rootCause": "Missing acceptance threshold on initial draft"
+          },
+          {
+            "id": "def_base_crm_pipeline_2",
+            "category": "Data Validation",
+            "count": 3,
+            "severity": "Major",
+            "rootCause": "Edge case formatting mismatch"
+          }
+        ],
+        "controlPoints": [
+          {
+            "id": "cp_base_crm_pipeline_1",
+            "sampleLabel": "Week 1",
+            "value": 94,
+            "unit": "%"
+          },
+          {
+            "id": "cp_base_crm_pipeline_2",
+            "sampleLabel": "Week 2",
+            "value": 96,
+            "unit": "%"
+          },
+          {
+            "id": "cp_base_crm_pipeline_3",
+            "sampleLabel": "Week 3",
+            "value": 95,
+            "unit": "%"
+          },
+          {
+            "id": "cp_base_crm_pipeline_4",
+            "sampleLabel": "Week 4",
+            "value": 98,
+            "unit": "%"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "qc_base_crm_pipeline_1",
+            "criterion": "Scope & acceptance criteria sign-off",
+            "category": "Governance",
+            "targetMetric": "100% signed",
+            "actualResult": "In review",
+            "status": "Pending"
+          }
+        ]
+      },
+      "risks": [
+        {
+          "id": "rsk_base_crm_pipeline_1",
+          "code": "RSK-01",
+          "title": "Schedule slippage on critical path tasks",
+          "category": "Schedule",
+          "probability": 3,
+          "impact": 4,
+          "mitigationPlan": "Track weekly Critical Path float and escalate early delays.",
+          "contingencyTrigger": "Float drops below 2 days.",
+          "owner": "Awais Rao",
+          "status": "Open"
+        }
+      ],
+      "stakeholders": [
+        {
+          "id": "stk_base_crm_pipeline_1",
+          "name": "Awais Rao",
+          "role": "Workspace Owner & PM",
+          "email": "raoawais79@gmail.com",
+          "power": 5,
+          "interest": 5,
+          "currentEngagement": "Leading",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Weekly status review"
+        }
+      ]
+    },
+    "base_my032597_g43y9": {
+      "charter": {
+        "projectTitle": "SmokeTest <script>alert(1)</script> Annex",
+        "sponsor": "Test Corp",
+        "projectManager": "SmokeTester",
+        "startDate": "2026-12-23",
+        "targetEndDate": "2027-01-29",
+        "approvalStatus": "Approved",
+        "businessCase": "Commercial Construction investment targeting $250,000 in projected revenue against $56,096 total cost (Net Profit: $193,904, ROI: 345.66%).",
+        "objectives": [
+          "Add 10,000 sq ft storage."
+        ],
+        "highLevelDeliverables": [
+          "1.1 Foundation & Steel (2027-01-10 → 2027-01-29)"
+        ],
+        "successCriteria": [
+          "Project delivered within ±5% of approved baseline budget ($56,096).",
+          "All critical path milestones achieved with zero unresolved critical safety or compliance defects.",
+          "Financial target met: ROI ≥ 293.81%."
+        ],
+        "constraintsAssumptions": "Base currency: USD (FX to USD: 1, source: Base USD (1:1)). Contingency reserve set to 10% plus 5% unexpected buffer. Discount rate 8% and inflation 3% applied deterministically. Target completion window: 2026-12-23 to 2027-06-21. Site / operational location: Austin, TX, US. Safety, statutory licensing, and required quality standards are non-negotiable.",
+        "updatedAt": "2026-12-23T12:02:28.506Z"
+      },
+      "scope": {
+        "scopeStatement": "Build structural annex.",
+        "inScopeSummary": [
+          "1.1 Foundation & Steel (2027-01-10 → 2027-01-29)"
+        ],
+        "outOfScopeSummary": [
+          "Items not explicitly authorized in approved AI Project Intelligence baseline."
+        ],
+        "deliverables": [
+          {
+            "id": "scp_my032598_3gqyu",
+            "wbsCode": "1.1",
+            "name": "Foundation & Steel",
+            "status": "In Scope",
+            "acceptanceCriteria": "Completed within scheduled window (2027-01-29) and verified against quality plan.",
+            "owner": "SmokeTester",
+            "verified": false
+          }
+        ]
+      },
+      "budgetItems": [
+        {
+          "id": "bgt_my032598_5ft8u",
+          "wbsCode": "1.1",
+          "category": "Engineering",
+          "description": "=SUM(1,1) Steel Beams (20 ton)",
+          "plannedAmount": 30000,
+          "actualAmount": 0,
+          "owner": "SmokeTester"
+        },
+        {
+          "id": "bgt_my032598_3gfux",
+          "wbsCode": "2.1",
+          "category": "Operations",
+          "description": "Workforce (mixed scenario)",
+          "plannedAmount": 11381,
+          "actualAmount": 0,
+          "owner": "SmokeTester"
+        },
+        {
+          "id": "bgt_my032598_m8q6d",
+          "wbsCode": "3.1",
+          "category": "Contingency",
+          "description": "Contingency & Unexpected Reserve",
+          "plannedAmount": 6579.58,
+          "actualAmount": 0,
+          "owner": "SmokeTester"
+        }
+      ],
+      "contingencyPercent": 10,
+      "quality": {
+        "controlMetricName": "Baseline Compliance Score",
+        "controlUnit": "%",
+        "defects": [],
+        "controlPoints": [],
+        "checklist": [
+          {
+            "id": "qc_my032598_9bmsk",
+            "criterion": "All materials and services must match approved technical specifications for Construction.",
+            "category": "Construction",
+            "targetMetric": "100% Compliant",
+            "actualResult": "Pending",
+            "status": "Pending"
+          },
+          {
+            "id": "qc_my032598_4vk7m",
+            "criterion": "Independent inspection sign-off required prior to milestone acceptance and handover.",
+            "category": "Construction",
+            "targetMetric": "100% Compliant",
+            "actualResult": "Pending",
+            "status": "Pending"
+          },
+          {
+            "id": "qc_my032598_srjz8",
+            "criterion": "Full compliance with regional building, safety, environmental, or data-security standards.",
+            "category": "Construction",
+            "targetMetric": "100% Compliant",
+            "actualResult": "Pending",
+            "status": "Pending"
+          }
+        ]
+      },
+      "risks": [
+        {
+          "id": "rsk_my032598_p5bc7",
+          "code": "RSK-01",
+          "title": "Delivery delay",
+          "category": "Vendor",
+          "probability": 3,
+          "impact": 4,
+          "mitigationPlan": "Buffer stock",
+          "status": "Open"
+        }
+      ],
+      "stakeholders": [
+        {
+          "id": "stk_my032598_dmev9",
+          "name": "SmokeTester",
+          "role": "Project Owner / Sponsor",
+          "email": "raoawais79@gmail.com",
+          "power": 4,
+          "interest": 4,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "ROI, Governance & Strategic Alignment"
+        },
+        {
+          "id": "stk_my032598_8jukd",
+          "name": "Test Corp",
+          "role": "Client / Key Beneficiary",
+          "email": "raoawais79@gmail.com",
+          "power": 4,
+          "interest": 4,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Scope, Quality & On-Time Handover"
+        },
+        {
+          "id": "stk_my032598_f9nja",
+          "name": "Project Manager",
+          "role": "Execution Lead",
+          "email": "raoawais79@gmail.com",
+          "power": 4,
+          "interest": 4,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Schedule, Budget & Risk Controls"
+        },
+        {
+          "id": "stk_my032598_8mwo5",
+          "name": "HSE / Compliance Lead",
+          "role": "Safety & Regulatory Oversight",
+          "email": "raoawais79@gmail.com",
+          "power": 4,
+          "interest": 4,
+          "currentEngagement": "Supportive",
+          "desiredEngagement": "Leading",
+          "communicationPlan": "Permits, Codes & Zero Incidents"
+        }
+      ]
+    }
+  },
+  "savedFilters": [],
+  "savedReports": [],
+  "dashboardConfigs": [],
+  "riskAcknowledgements": [],
+  "riskThresholds": {
+    "budgetWarningPct": 85,
+    "budgetCriticalPct": 100,
+    "deadlineBufferDays": 7,
+    "criticalOverdueCount": 2,
+    "trendDropPercent": 3,
+    "workloadWarningCount": 3,
+    "riskScoreOrange": 10,
+    "riskScoreRed": 15,
+    "criticalDefectRedCount": 1,
+    "majorDefectOrangeCount": 3
+  },
+  "riskScanHistory": [
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my0gskf9_8sg5y",
+      "timestamp": "2026-12-23T18:26:56.229Z"
+    },
+    {
+      "triggerSource": "scheduled",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_my0gp4q4_6r9v4",
+      "timestamp": "2026-12-23T18:24:15.916Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my0gip9j_xn2bd",
+      "timestamp": "2026-12-23T18:19:15.943Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my05l81e_us7oi",
+      "timestamp": "2026-12-23T13:13:17.810Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my03ksvc_bzvwl",
+      "timestamp": "2026-12-23T12:16:58.920Z"
+    },
+    {
+      "triggerSource": "scheduled",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_my03if1c_xmgh8",
+      "timestamp": "2026-12-23T12:15:07.680Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my03bzlw_rkfq4",
+      "timestamp": "2026-12-23T12:10:07.748Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my0301tr_q4zqy",
+      "timestamp": "2026-12-23T12:00:50.751Z"
+    },
+    {
+      "triggerSource": "scheduled",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_my02tl81_br4fb",
+      "timestamp": "2026-12-23T11:55:49.297Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_my02n5r3_r0t66",
+      "timestamp": "2026-12-23T11:50:49.311Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_mxzuruql_f3dok",
+      "timestamp": "2026-12-23T08:10:31.389Z"
+    },
+    {
+      "triggerSource": "data_change",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 1,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (1 new/escalated).",
+      "id": "rscan_mxypolw7_n05yy",
+      "timestamp": "2026-12-22T13:00:15.703Z"
+    },
+    {
+      "triggerSource": "data_change",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 15,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 4,
+      "grayCount": 0,
+      "newOrEscalatedCount": 1,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 4 yellow (1 new/escalated).",
+      "id": "rscan_mxypolp1_vy8wf",
+      "timestamp": "2026-12-22T13:00:15.445Z"
+    },
+    {
+      "triggerSource": "threshold_update",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_mxypolof_yu4yb",
+      "timestamp": "2026-12-22T13:00:15.423Z"
+    },
+    {
+      "triggerSource": "threshold_update",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_mxypolo1_nxtiw",
+      "timestamp": "2026-12-22T13:00:15.409Z"
+    },
+    {
+      "triggerSource": "manual",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_mxypoldt_tcmtu",
+      "timestamp": "2026-12-22T13:00:15.041Z"
+    },
+    {
+      "triggerSource": "manual",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 0,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (0 new/escalated).",
+      "id": "rscan_mxypol2m_nxqyp",
+      "timestamp": "2026-12-22T13:00:14.638Z"
+    },
+    {
+      "triggerSource": "startup",
+      "overallSeverity": "red",
+      "totalActionableAlerts": 14,
+      "redCount": 7,
+      "orangeCount": 4,
+      "yellowCount": 3,
+      "grayCount": 0,
+      "newOrEscalatedCount": 11,
+      "summary": "Scanned 2 project(s): 7 red, 4 orange, 3 yellow (11 new/escalated).",
+      "id": "rscan_mxypnl9o_ttto2",
+      "timestamp": "2026-12-22T12:59:28.236Z"
+    }
+  ],
+  "projectIntelligenceAnalyses": []
+}

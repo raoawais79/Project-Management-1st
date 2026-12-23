@@ -1,0 +1,6 @@
+{
+  "name": "BaseGrid",
+  "description": "Relational project workspace with custom views, automation workflows, user preferences, and Gemini AI intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
